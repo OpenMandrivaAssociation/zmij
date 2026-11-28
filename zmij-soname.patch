@@ -1,0 +1,8 @@
+Give the shared library a stable SONAME before the first publish.
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -12,2 +12,3 @@ option(ZMIJ_EXAMPLE "Generate the example targets" ON)
+ add_library(zmij zmij.cc zmij.h)
++set_target_properties(zmij PROPERTIES VERSION 1.2 SOVERSION 1)
+ add_library(zmij::zmij ALIAS zmij)
